@@ -2,10 +2,10 @@
 
 Leitlinien für Claude Code in diesem Repo. Doku, Kommentare und UI-Texte auf Deutsch.
 
-> **Voraussetzung: ai-os.** Agents und Skills dieses Repos kommen aus dem Repo
-> [ai-c3smonkey/ai-os](https://github.com/ai-c3smonkey/ai-os) (`ai/agents`, `ai/skills`).
-> Einmalig: `git clone git@github.com:ai-c3smonkey/ai-os.git ~/git/ai-c3smonkey/ai-os`,
-> `ai-os/ai/bin` in den PATH, dann hier `ai-link` ausführen. Ohne ai-os fehlen die Agents
+> **Voraussetzung: ai-core.** Agents und Skills dieses Repos kommen aus dem Repo
+> [ai-c3smonkey/ai-core](https://github.com/ai-c3smonkey/ai-core) (`agents`, `skills`).
+> Einmalig: `git clone git@github.com:ai-c3smonkey/ai-core.git ~/git/ai-c3smonkey/ai-core`,
+> `source ~/git/ai-c3smonkey/ai-core/shell/ai-core.zsh` in die `~/.zshrc`, dann hier `ai-link` ausführen. Ohne ai-core fehlen die Agents
 > (`.claude/agents.txt`) und Skills (`.claude/skills.txt`); Cloud-Sessions sehen sie nicht.
 
 ## Ziel
@@ -38,7 +38,7 @@ backend/                Go-Backend: cmd/trading-intelligence/, internal/{domain,
                         `golangci-lint run ./...`, `gofmt -l .` (muss leer sein)
 docs/openapi.yaml       API-Vertrag (Quelle der Wahrheit, es gibt nur diese eine Spec)
 docs/domain.md          Fachwissen der App (R, BE-Level, TP1-Level, R-Ergebnis): einzige Quelle dafür;
-                        die Strategie des Nutzers liegt im Vault ai-os (`03 Areas/Trading/`)
+                        die Strategie des Nutzers liegt im Vault 2ndbrain (`areas/trading/`)
 docs/database/schema.md SQLite-Schema und State-Keys
 contracts/         Vertragstest gegen eine laufende API (`CONTRACT_BASE_URL=… npm test`),
                         backend-unabhängig (läuft in der CI gegen das Go-Backend)
@@ -142,29 +142,29 @@ Konsequenz für dieses Projekt:
   `HOST` nur mit ausdrücklichem `ALLOW_REMOTE=true`.
 
 ## Subagents (`.claude/agents.txt`)
-Generische Agents (Onion, DDD, TDD) aus ai-os, verlinkt mit `ai-link`. Projektspezifisches für die Agents
+Generische Agents (Onion, DDD, TDD) aus ai-core, verlinkt mit `ai-link`. Projektspezifisches für die Agents
 steht in `.claude/agent-rules.md` (BingX, Pfade, Befehle, Testschwerpunkte), nicht in den Agents selbst.
-- `architect` – prüft Schichtengrenzen und den API-Vertrag
-- `test-author` – schreibt Tests zuerst
-- `programmer` – macht Tests grün, ohne sie zu ändern
-- `designer` – Routine-Checks für Gestaltung und Konsistenz des UI in `clients/` (Quelle: `docs/design.md`)
-- `lead-designer` – neue Designs, Varianten, Umgestaltung (setzt die designer-Regeln voraus)
-- `reviewer` – Qualität und Sicherheit am Schluss
+- `archie` (architect) – prüft Schichtengrenzen und den API-Vertrag
+- `bugsy` (test-author) – schreibt Tests zuerst
+- `cody` (programmer) – macht Tests grün, ohne sie zu ändern
+- `desi` (designer) – Routine-Checks für Gestaltung und Konsistenz des UI in `clients/` (Quelle: `docs/design.md`)
+- `desi` (lead-designer) – neue Designs, Varianten, Umgestaltung (setzt die designer-Regeln voraus)
+- `rex` (reviewer) – Qualität und Sicherheit am Schluss
 
 Alle Agents laden den Skill `token-saving` vor.
 Für den Lead: `feature-planning` vor größeren Features, `review-feedback` beim Verarbeiten von Review-Befunden,
 `systematic-debugging` bei Bugs (erst Ursache, dann Fix). Agent-Meldungen („grün“) vor dem Weitermachen am Diff prüfen.
 Der claude.ai-Connector „Claude Docs“ ist hier abgeschaltet (`.claude/settings.json`), damit seine Anweisungen nicht in jedem Agent Tokens kosten.
 
-Ablauf pro Feature: architect (Schnitt) → test-author → programmer → reviewer.
-Bei sichtbaren UI-Änderungen: … → programmer → designer → reviewer.
-Neue Ansicht / UI-Feature: zuerst Skill `ui-prototyping` (lead-designer: Flow + Varianten → klickbarer Prototyp
+Ablauf pro Feature: archie (Schnitt) → bugsy → cody → rex.
+Bei sichtbaren UI-Änderungen: … → cody → desi → rex.
+Neue Ansicht / UI-Feature: zuerst Skill `ui-prototyping` (desi: Flow + Varianten → klickbarer Prototyp
 unter `docs/design/`, Freigabe durch den Nutzer), dann Task mit Referenz auf den Prototyp.
 
 ## Skills (`.claude/skills.txt`)
-Skills (und Agents) liegen zentral in ai-os (`~/git/ai-c3smonkey/ai-os/ai/skills`). `.claude/skills.txt` listet,
+Skills (und Agents) liegen zentral in ai-core (`~/git/ai-c3smonkey/ai-core/skills`). `.claude/skills.txt` listet,
 welche dieses Repo nutzt; `ai-link` legt die Links in `.claude/skills/` an (lokal, nicht versioniert).
-Neuer Skill: in ai-os anlegen, Zeile in `skills.txt` ergänzen, `ai-link` ausführen.
+Neuer Skill: in ai-core anlegen, Zeile in `skills.txt` ergänzen, `ai-link` ausführen.
 
 ## Planung (vor größeren Änderungen lesen)
 - **Backlog:** `backlog task list --plain` bzw. `backlog board` – offene und laufende Arbeit, Akzeptanzkriterien.

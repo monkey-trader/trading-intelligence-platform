@@ -1,7 +1,8 @@
 # Agent-Regeln: Trading Intelligence Platform
 
-Die Agents selbst sind generisch (Onion, DDD, TDD) und kommen aus ai-os (`.claude/agents.txt`, `ai-link`).
-Hier steht nur, was für dieses Projekt gilt. Jeder Agent liest `## Alle` und seinen eigenen Abschnitt.
+Die Agents selbst sind generisch (Onion, DDD, TDD) und kommen aus ai-core (`.claude/agents.txt`, `ai-link`).
+Hier steht nur, was für dieses Projekt gilt. Jeder Agent liest `## Alle` und seinen eigenen Abschnitt
+(architect = archie, test-author = bugsy, programmer = cody, reviewer = rex, designer und lead-designer = desi).
 Diese Regeln haben Vorrang vor den allgemeinen.
 
 ## Alle
