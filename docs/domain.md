@@ -2,7 +2,7 @@
 
 Einzige Quelle dafür, **was die Anwendung unter ihren Begriffen rechnet**. Änderungen an Begriffen oder
 Formeln gehören zuerst hierher und in `docs/openapi.yaml`, dann in den Code. Die **Strategie des Nutzers**
-(Warum, Handelsregeln, Checkliste) liegt im Vault `ai-os`, Notiz `03 Areas/Trading/Trading Strategie Regeln.md`.
+(Warum, Handelsregeln, Checkliste) liegt im Vault `2ndbrain`, Notiz `areas/trading/Trading Strategie Regeln.md`.
 Dieses Glossar verweist darauf, kopiert sie aber nicht.
 
 Stand: 2026-10-27. „bestätigt“ heißt: vom Nutzer ausdrücklich so festgelegt.

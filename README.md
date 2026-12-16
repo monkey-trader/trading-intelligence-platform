@@ -130,5 +130,5 @@ Der frühere Abschnitt „Aktueller Stand“ in [`docs/migration/go-wails.md`](d
 ist nur noch Verlauf bis 2026-10-24.
 
 Für die Arbeit mit Claude Code: Agents und Skills kommen aus dem Repo
-[ai-c3smonkey/ai-os](https://github.com/ai-c3smonkey/ai-os). Nach dem Klonen beider Repos
+[ai-c3smonkey/ai-core](https://github.com/ai-c3smonkey/ai-core). Nach dem Klonen beider Repos
 im Projektordner `ai-link` ausführen (Details in [`CLAUDE.md`](CLAUDE.md)).
